@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.gpaconvert.ViewSavedController"
+            style="-fx-background-color: #f5f5f7;">
+
+    <!-- Header -->
+    <top>
+        <VBox style="-fx-background-color: #9b59b6; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Saved Student Records" style="-fx-text-fill: white;">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="recordCountLabel" text="Total Records: 0" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <TextField fx:id="searchField" promptText="Search by name..." prefWidth="300"
+                           style="-fx-background-radius: 4; -fx-border-radius: 4;"/>
+                <Button text="Search" onAction="#handleSearch"
+                        style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Back to Form" onAction="#handleBack"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-background-radius: 4;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox style="-fx-padding: 20;">
+            <TableView fx:id="recordsTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3); -fx-background-radius: 8;">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="nameColumn" text="Student Name" prefWidth="150"/>
+                    <TableColumn fx:id="addressColumn" text="Address" prefWidth="150"/>
+                    <TableColumn fx:id="termColumn" text="Term" prefWidth="100"/>
+                    <TableColumn fx:id="subject1Column" text="Subject 1" prefWidth="100"/>
+                    <TableColumn fx:id="subject2Column" text="Subject 2" prefWidth="100"/>
+                    <TableColumn fx:id="subject3Column" text="Subject 3" prefWidth="100"/>
+                    <TableColumn fx:id="subject4Column" text="Subject 4" prefWidth="100"/>
+                    <TableColumn fx:id="subject5Column" text="Subject 5" prefWidth="100"/>
+                    <!-- NEW: Added columns for subjects 6-8 -->
+                    <TableColumn fx:id="subject6Column" text="Subject 6" prefWidth="100"/>
+                    <TableColumn fx:id="subject7Column" text="Subject 7" prefWidth="100"/>
+                    <TableColumn fx:id="subject8Column" text="Subject 8" prefWidth="100"/>
+                    <TableColumn fx:id="gpaColumn" text="GPA" prefWidth="70"/>
+                </columns>
+                <placeholder>
+                    <Label text="No records found" style="-fx-text-fill: #7f8c8d;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bottom action buttons -->
+    <bottom>
+        <HBox style="-fx-background-color: #ecf0f1; -fx-padding: 10;" spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Refresh" onAction="#handleRefresh"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 4;"/>
+            <Button text="Export to CSV" onAction="#handleExport"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 4;"/>
+            <Button text="Delete Selected" onAction="#handleDelete"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 4;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
